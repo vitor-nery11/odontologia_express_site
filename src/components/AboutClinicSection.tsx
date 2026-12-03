@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  Award,
-  Building2,
+  ScanLine,
+  Clock,
   HeartHandshake,
   MapPin,
   ExternalLink,
@@ -12,7 +12,7 @@ import AnimatedContent from './reactbits/AnimatedContent';
 import { InstagramIcon } from './OdontoLogo';
 import { CLINIC_DIFFERENTIALS, CLINIC_INFO } from '../data/clinicData';
 
-const DIFF_ICONS = [Award, Building2, HeartHandshake, MapPin];
+const DIFF_ICONS = [ScanLine, Clock, HeartHandshake, MapPin];
 
 export const AboutClinicSection: React.FC = () => {
   return (
@@ -21,39 +21,36 @@ export const AboutClinicSection: React.FC = () => {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left story & differentials */}
           <div className="lg:col-span-6">
-            <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#1B56A8] uppercase">
-              Sobre a Odontoface
+            <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#C81E1E] uppercase">
+              Sobre a OralDents
             </span>
             <BlurText
-              text="Há 17 anos transformando sorrisos e vidas na Bahia"
+              text="Aqui cada paciente é único, do primeiro sorriso ao acompanhamento"
               animateBy="words"
               direction="bottom"
               delay={70}
-              className="mt-2 font-display text-3xl leading-tight font-semibold text-[#0D2448] sm:text-4xl lg:text-[2.75rem]"
+              className="mt-2 font-display text-3xl leading-tight font-semibold text-[#18181B] sm:text-4xl lg:text-[2.75rem]"
             />
 
             <AnimatedContent distance={24} duration={0.7}>
-              <p className="mt-4 text-base leading-relaxed text-[#4A5568]">
-                A <strong className="font-semibold text-[#0D2448]">Odontoface Ilhéus</strong> une
-                experiência, acolhimento e tecnologia para cuidar do seu sorriso em todas as fases.
-                Seja para recuperar a segurança ao mastigar com implantes e próteses, ou para
-                realçar a estética com clareamento dental, nosso compromisso é entregar resultados
-                que elevam sua autoestima.
+              <p className="mt-4 text-base leading-relaxed text-[#52525B]">
+                Na <strong className="font-semibold text-[#18181B]">OralDents Ipixuna</strong>,
+                acreditamos que cuidar da saúde bucal deve ser uma experiência tranquila, clara e
+                acolhedora. Unimos atendimento humano para toda a família, ortodontia, reposição
+                dentária e tecnologia em imagem no Centro da cidade.
               </p>
 
-              {/* Highlights Pill Strip inspired by Instagram highlights */}
+              {/* Highlights Pill Strip matching Instagram highlights */}
               <div className="mt-6 flex flex-wrap gap-2.5">
-                {['Pacientes', 'Clínica Moderna', 'Depoimentos Reais', 'Especialidades'].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE4EE] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0D2448] shadow-2xs"
-                    >
-                      <SmilePlus className="h-3.5 w-3.5 text-[#1B56A8]" />
-                      {tag}
-                    </span>
-                  )
-                )}
+                {['Clientes', 'Depoimentos', 'Feedbacks', 'Dúvidas', 'Equipe'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#EBDCDC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#18181B] shadow-2xs"
+                  >
+                    <SmilePlus className="h-3.5 w-3.5 text-[#C81E1E]" />
+                    {tag}
+                  </span>
+                ))}
               </div>
 
               {/* Differentials grid */}
@@ -63,14 +60,14 @@ export const AboutClinicSection: React.FC = () => {
                   return (
                     <div
                       key={diff.title}
-                      className="flex items-start gap-3 rounded-2xl border border-[#DCE4EE]/80 bg-[#EEF3F8]/75 p-4"
+                      className="flex items-start gap-3 rounded-2xl border border-[#EBDCDC]/80 bg-[#F6EFEF]/80 p-4"
                     >
-                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#1B56A8]" />
+                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#C81E1E]" />
                       <div>
-                        <h3 className="font-sans text-sm font-semibold text-[#0D2448]">
+                        <h3 className="font-sans text-sm font-semibold text-[#18181B]">
                           {diff.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#4A5568]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
                           {diff.description}
                         </p>
                       </div>
@@ -85,19 +82,19 @@ export const AboutClinicSection: React.FC = () => {
                   href={CLINIC_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#CBD7E6] bg-white px-5 py-2.5 text-sm font-semibold text-[#0D2448] shadow-2xs transition-all hover:border-[#1B56A8] hover:text-[#1B56A8]"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#E4D5D5] bg-white px-5 py-2.5 text-sm font-semibold text-[#18181B] shadow-2xs transition-all hover:border-[#C81E1E] hover:text-[#C81E1E]"
                 >
-                  <InstagramIcon className="h-4 w-4 text-[#1B56A8]" />
+                  <InstagramIcon className="h-4 w-4 text-[#C81E1E]" />
                   Instagram ({CLINIC_INFO.instagramHandle})
                 </a>
 
                 <a
-                  href={CLINIC_INFO.linktreeUrl}
+                  href={CLINIC_INFO.bioSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-transparent px-4 py-2.5 text-sm font-semibold text-[#1B56A8] transition-colors hover:bg-[#EFF5FC]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-transparent px-4 py-2.5 text-sm font-semibold text-[#C81E1E] transition-colors hover:bg-[#FEF2F2]"
                 >
-                  Links Oficiais Odontoface
+                  Conheça nossos serviços
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -108,21 +105,21 @@ export const AboutClinicSection: React.FC = () => {
           <div className="lg:col-span-6">
             <AnimatedContent distance={30} duration={0.8}>
               <div className="relative mx-auto max-w-lg lg:max-w-none">
-                <div className="overflow-hidden rounded-[2rem] border border-[#DCE4EE] bg-[#EEF3F8] shadow-[0_24px_54px_-22px_rgba(13,36,72,0.2)]">
+                <div className="overflow-hidden rounded-[2rem] border border-[#EBDCDC] bg-[#F6EFEF] shadow-[0_24px_54px_-22px_rgba(24,24,27,0.2)]">
                   <img
-                    src="/images/odontoface-smile.jpg"
-                    alt="Paciente sorrindo com confiança na Odontoface Ilhéus"
+                    src="/images/oraldents-smile.jpg"
+                    alt="Paciente sorrindo com saúde e confiança na OralDents Ipixuna"
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
 
                 {/* Floating badge */}
-                <div className="mt-4 rounded-2xl border border-[#DCE4EE] bg-white p-5 shadow-md sm:absolute sm:right-6 sm:-bottom-6 sm:mt-0 sm:max-w-xs">
-                  <p className="text-xs font-bold tracking-wider text-[#1B56A8] uppercase">
-                    Estética · Implante · Prótese
+                <div className="mt-4 rounded-2xl border border-[#EBDCDC] bg-white p-5 shadow-md sm:absolute sm:right-6 sm:-bottom-6 sm:mt-0 sm:max-w-xs">
+                  <p className="text-xs font-bold tracking-wider text-[#C81E1E] uppercase">
+                    OralDents Ipixuna
                   </p>
-                  <p className="mt-1 font-display text-xl leading-snug font-semibold text-[#0D2448]">
-                    “Resultados que elevam sua autoestima e devolvem o prazer de sorrir.”
+                  <p className="mt-1 font-display text-xl leading-snug font-semibold text-[#18181B]">
+                    “Perder um dente vai muito além da estética. Cuide da sua saúde bucal conosco.”
                   </p>
                 </div>
               </div>

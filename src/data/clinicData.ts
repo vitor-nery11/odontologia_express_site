@@ -22,128 +22,134 @@ export interface WorkflowStep {
 }
 
 export const CLINIC_INFO = {
-  name: 'Odontoface Ilhéus',
-  fullTitle: 'Odontoface Ilhéus - Clínica Odontológica e Estética',
-  tagline: 'Há 17 anos Transformando Sorrisos e Vidas na Bahia!',
-  address: 'Av. Canavieiras, 221 – Boa Vista, Ilhéus – BA, 45652-412',
-  shortAddress: 'Av. Canavieiras, 221 · Boa Vista, Ilhéus – BA',
-  phoneDisplay: '(73) 98867-4473',
-  phoneE164: '5573988674473',
-  instagramHandle: '@odontofaceitabuna',
-  instagramUrl: 'https://www.instagram.com/odontofaceitabuna/',
-  linktreeUrl: 'https://linktr.ee/Clinicasodontoface',
+  name: 'OralDents Ipixuna',
+  fullTitle: 'OralDents | Clínica Odontológica em Ipixuna',
+  tagline: 'Sorrisos saudáveis começam aqui',
+  address: 'Tv. Padre José de Anchieta, s/n – Centro, Ipixuna do Pará – PA, 68632-000',
+  addressReference: 'De esquina com o Banco do Brasil · Centro',
+  shortAddress: 'Tv. Padre José de Anchieta, s/n · Centro, Ipixuna do Pará',
+  phoneDisplay: '(91) 98585-2318',
+  phoneE164: '5591985852318',
+  instagramHandle: '@oraldentsodontologia',
+  instagramUrl: 'https://www.instagram.com/oraldentsodontologia/',
+  bioSiteUrl: 'https://bio.site/OralDents.Ipixuna',
   mapsQueryUrl:
-    'https://www.google.com/maps/search/?api=1&query=Odontoface+Ilheus+Av.+Canavieiras,+221+-+Boa+Vista,+Ilheus+-+BA,+45652-412',
+    'https://www.google.com/maps/search/?api=1&query=OralDents+Tv.+Padre+Jose+de+Anchieta,+Centro,+Ipixuna+do+Para+-+PA,+68632-000',
   mapsEmbedUrl:
-    'https://www.google.com/maps?q=Av.+Canavieiras,+221+-+Boa+Vista,+Ilheus+-+BA,+45652-412&output=embed',
-  googleRating: 4.7,
-  googleReviewsCount: 224,
-  yearsExperience: 17,
+    'https://www.google.com/maps?q=Tv.+Padre+Jose+de+Anchieta,+Ipixuna+do+Para+-+PA,+68632-000&output=embed',
+  googleRating: 5.0,
+  googleReviewsCount: 29,
   hours: [
-    { days: 'Atendimento em dois turnos', time: 'Manhã até 12h · Reabre às 14h' },
-    { days: 'Agendamento prévio', time: 'Consulte horários disponíveis via WhatsApp' },
+    { days: 'Atendimento diário', time: 'Aberto até às 18:00' },
+    { days: 'Horários flexíveis', time: 'Disponibilidade sob medida via WhatsApp' },
   ],
-  hoursNote: 'Recepção e exames integrados em um só lugar na Boa Vista.',
+  hoursNote: 'Flexibilidade e disponibilidade no atendimento no Centro de Ipixuna do Pará.',
 };
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMsg =
-    'Olá, vim pelo site da Odontoface Ilhéus! Gostaria de tirar uma dúvida ou agendar uma avaliação.';
+    'Olá! Vim pelo site da OralDents Ipixuna e gostaria de agendar uma consulta de avaliação.';
   const text = encodeURIComponent(message || defaultMsg);
   return `https://api.whatsapp.com/send?phone=${CLINIC_INFO.phoneE164}&text=${text}`;
 }
 
 export const TREATMENTS: TreatmentItem[] = [
   {
-    id: 'implantes-dentarios',
-    title: 'Implantes Dentários',
-    tag: 'Implantes em um só lugar',
+    id: 'radiografia-panoramica',
+    title: 'Radiografia Panorâmica na Clínica',
+    tag: 'Pioneira em Ipixuna',
     description:
-      'Reposição segura de um ou mais dentes perdidos com planejamento completo, devolvendo firmeza na mastigação, conforto e segurança ao sorrir.',
-    highlight: 'Avaliação e planejamento integrados',
-    iconName: 'ShieldCheck',
-  },
-  {
-    id: 'protese-protocolo',
-    title: 'Prótese Protocolo, Dentaduras e Pontes',
-    tag: 'Reabilitação Oral',
-    description:
-      'Soluções completas em próteses fixas sobre implantes (protocolo), pontes e próteses removíveis projetadas para estabilidade, estética e bem-estar diário.',
-    highlight: 'Estabilidade e conforto ao falar e mastigar',
-    iconName: 'Clock',
-  },
-  {
-    id: 'clareamento-dental',
-    title: 'Clareamento Dental',
-    tag: 'Estética do Sorriso',
-    description:
-      'Protocolos clínicos supervisionados para devolver a luminosidade natural dos dentes com segurança, proteção do esmalte e resultados harmônicos.',
-    highlight: 'Resultados que elevam sua autoestima',
-    iconName: 'Sparkles',
-  },
-  {
-    id: 'estetica-dental',
-    title: 'Odontologia Estética & Facetas',
-    tag: 'Harmonia Facial',
-    description:
-      'Tratamentos estéticos personalizados para corrigir forma, cor e proporção dos dentes, respeitando a naturalidade e a expressão de cada paciente.',
-    highlight: 'Planejamento estético individualizado',
-    iconName: 'Smile',
-  },
-  {
-    id: 'exames-diagnostico',
-    title: 'Avaliação & Exames em um só Lugar',
-    tag: 'Diagnóstico Completo',
-    description:
-      'Estrutura integrada da recepção aos exames para agilizar seu diagnóstico e oferecer acompanhamento clínico completo sem deslocamentos desnecessários.',
-    highlight: 'Mais praticidade desde a primeira visita',
+      'Primeira clínica odontológica de Ipixuna do Pará a implantar Radiografia Panorâmica própria — exame rápido, confortável e diagnóstico imediato no mesmo lugar.',
+    highlight: 'Exame de imagem sem sair da clínica',
     iconName: 'ScanLine',
   },
   {
-    id: 'atendimento-acolhedor',
-    title: 'Clínica Geral & Prevenção',
-    tag: 'Cuidado Contínuo',
+    id: 'ortodontia-manutencao',
+    title: 'Ortodontia & Manutenção de Aparelhos',
+    tag: 'Alinhamento do Sorriso',
     description:
-      'Consultas preventivas, profilaxia e cuidados essenciais conduzidos por uma equipe exemplar, garantindo saúde bucal duradoura para toda a família.',
-    highlight: 'Atendimento humano e atencioso',
+      'Acompanhamento ortodôntico próximo e pontual para manter o tratamento sempre no caminho certo, com consultas de manutenção organizadas e flexíveis.',
+    highlight: 'Evolução contínua e segura',
+    iconName: 'Clock',
+  },
+  {
+    id: 'reposicao-dentaria',
+    title: 'Implantes, Próteses & Reabilitação',
+    tag: 'Função & Saúde',
+    description:
+      'Perder um dente vai muito além da estética. Oferecemos planejamento personalizado para devolver firmeza ao mastigar, equilíbrio bucal e confiança ao sorrir.',
+    highlight: 'Cuidado completo além da estética',
+    iconName: 'ShieldCheck',
+  },
+  {
+    id: 'clinica-geral-familia',
+    title: 'Clínica Geral para Toda a Família',
+    tag: 'Atendimento Único',
+    description:
+      'Aqui cada paciente é único: atendemos crianças, jovens e adultos com leveza, paciência, prevenção e tratamentos restauradores de alta qualidade.',
+    highlight: 'Ambiente acolhedor e familiar',
     iconName: 'HeartHandshake',
+  },
+  {
+    id: 'estetica-clareamento',
+    title: 'Estética Dental & Clareamento',
+    tag: 'Sorrisos Saudáveis',
+    description:
+      'Procedimentos estéticos que valorizam a naturalidade e luminosidade dos dentes, sempre priorizando a saúde da estrutura dental.',
+    highlight: 'Harmonia e brilho natural',
+    iconName: 'Sparkles',
+  },
+  {
+    id: 'consulta-avaliacao',
+    title: 'Consulta de Avaliação Completa',
+    tag: 'Diagnóstico Personalizado',
+    description:
+      'Avaliação detalhada com apoio de imagem panorâmica quando indicada, explicando cada etapa do plano de cuidado com total transparência.',
+    highlight: 'Atendimento flexível até às 18h',
+    iconName: 'Smile',
   },
 ];
 
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: '01',
-    title: 'Recepção Acolhedora & Escuta Atenta',
-    subtitle: 'Você se sente em casa desde a chegada',
+    title: 'Atendimento Flexível e Acolhedor',
+    subtitle: 'Aqui cada paciente é único',
     description:
-      'Nossa equipe recebe você com atenção e cuidado na Av. Canavieiras, ouvindo suas queixas, objetivos estéticos e expectativas com tranquilidade.',
+      'Agendamento prático pelo WhatsApp com horários flexíveis até às 18:00, no coração de Ipixuna do Pará, de esquina com o Banco do Brasil.',
   },
   {
     step: '02',
-    title: 'Exames e Planejamento em um só Lugar',
-    subtitle: 'Diagnóstico ágil e transparente',
+    title: 'Radiografia Panorâmica & Diagnóstico no Local',
+    subtitle: 'Tecnologia pioneira em Ipixuna',
     description:
-      'Realizamos avaliação clínica completa e exames integrados para definir o melhor plano — seja implante, prótese protocolo, ponte ou clareamento.',
+      'Primeira clínica da cidade com aparelho próprio de Radiografia Panorâmica, oferecendo visão completa da arcada e mais agilidade no seu plano de tratamento.',
   },
   {
     step: '03',
-    title: 'Transformação do Sorriso e Autoestima',
-    subtitle: '17 anos de experiência na Bahia',
+    title: 'Cuidado Completo com Confiança 10/10',
+    subtitle: 'Acompanhamento próximo em cada etapa',
     description:
-      'Executamos seu tratamento com precisão técnica, acompanhamento próximo e foco em resultados que devolvem confiança para sorrir sem receio.',
+      'Da manutenção ortodôntica à reabilitação e clínica geral, acompanhamos a evolução do seu sorriso com carinho, transparência e excelência técnica.',
   },
 ];
 
 export const GOOGLE_REVIEWS: ReviewItem[] = [
   {
     id: 'rev-1',
-    quote: 'Lugar muito acolhedor, com uma equipe de profissionais exemplar.',
+    quote: 'Flexibilidade e disponibilidade no atendimento são os diferenciais, recomendo.',
     source: 'Avaliação verificada no Google',
     rating: 5,
   },
   {
     id: 'rev-2',
-    quote: 'Desde a recepção ate exames, médicos.',
+    quote: 'Ótimo atendimento, ótimos profissionais.',
+    source: 'Avaliação verificada no Google',
+    rating: 5,
+  },
+  {
+    id: 'rev-3',
+    quote: 'A melhor clínica da região, confio muito no trabalho deles 10/10',
     source: 'Avaliação verificada no Google',
     rating: 5,
   },
@@ -151,19 +157,19 @@ export const GOOGLE_REVIEWS: ReviewItem[] = [
 
 export const CLINIC_DIFFERENTIALS = [
   {
-    title: '17 Anos na Bahia',
-    description: 'Tradição e experiência consolidada transformando sorrisos e vidas na região.',
+    title: 'Radiografia Panorâmica Própria',
+    description: 'Primeira clínica de Ipixuna a implantar exame panorâmico no próprio espaço.',
   },
   {
-    title: 'Tudo em um só Lugar',
-    description: 'Da recepção acolhedora aos exames e reabilitação com implantes e próteses.',
+    title: 'Flexibilidade de Horários',
+    description: 'Disponibilidade elogiada pelos pacientes, com atendimento até às 18:00.',
   },
   {
-    title: 'Equipe Exemplar',
-    description: 'Profissionais dedicados à odontologia estética, implantodontia e clínica geral.',
+    title: 'Atendimento Humanizado',
+    description: 'Cuidado individualizado para adultos e crianças: aqui cada paciente é único.',
   },
   {
-    title: 'Localização Central em Ilhéus',
-    description: 'Fácil acesso na Av. Canavieiras, 221 – Boa Vista, Ilhéus – BA.',
+    title: 'Localização Privilegiada',
+    description: 'Tv. Padre José de Anchieta, s/n — de esquina com o Banco do Brasil.',
   },
 ];

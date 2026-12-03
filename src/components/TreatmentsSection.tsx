@@ -28,20 +28,20 @@ export const TreatmentsSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#1B56A8] uppercase">
+            <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#C81E1E] uppercase">
               Serviços & Especialidades
             </span>
             <BlurText
-              text="Odontologia completa para saúde, função e estética do seu sorriso"
+              text="Aqui cada paciente é único, com soluções completas para o seu sorriso"
               animateBy="words"
               direction="bottom"
               delay={70}
-              className="mt-2 font-display text-3xl leading-tight font-semibold text-[#0D2448] sm:text-4xl lg:text-[2.75rem]"
+              className="mt-2 font-display text-3xl leading-tight font-semibold text-[#18181B] sm:text-4xl lg:text-[2.75rem]"
             />
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#4A5568] sm:text-base">
-            Dos implantes e próteses protocolo ao clareamento dental e cuidados preventivos,
-            oferecemos soluções integradas para elevar sua qualidade de vida.
+          <p className="max-w-md text-sm leading-relaxed text-[#52525B] sm:text-base">
+            Da radiografia panorâmica e clínica geral à ortodontia e reposição dentária, cuidamos
+            da saúde e da estética do seu sorriso em todas as fases da vida.
           </p>
         </div>
 
@@ -58,40 +58,40 @@ export const TreatmentsSection: React.FC = () => {
               >
                 <SpotlightCard
                   theme="light"
-                  spotlightColor="#2563EB"
-                  intensity={0.22}
-                  borderGlow={0.6}
+                  spotlightColor="#DC2626"
+                  intensity={0.18}
+                  borderGlow={0.55}
                   spotlightSize={260}
-                  className="flex h-full flex-col justify-between rounded-3xl border border-[#DCE4EE] bg-white p-7 transition-transform duration-300 hover:-translate-y-1"
+                  className="flex h-full flex-col justify-between rounded-3xl border border-[#EBDCDC] bg-white p-7 transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#DCE4EE] bg-[#EFF5FC] text-[#1B56A8]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F5D0D0] bg-[#FEF2F2] text-[#C81E1E]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="rounded-full bg-[#EEF3F8] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#0D2448] uppercase">
+                      <span className="rounded-full bg-[#F6EFEF] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#991B1B] uppercase">
                         {item.tag}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 font-display text-2xl leading-snug font-semibold text-[#0D2448]">
+                    <h3 className="mt-6 font-display text-2xl leading-snug font-semibold text-[#18181B]">
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#4A5568]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#EDF2F7] pt-4">
-                    <span className="text-xs font-medium text-[#1B56A8]">{item.highlight}</span>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#F4EBEB] pt-4">
+                    <span className="text-xs font-medium text-[#C81E1E]">{item.highlight}</span>
                     <a
                       href={buildWhatsAppUrl(
-                        `Olá! Gostaria de saber mais sobre ${item.title} na Odontoface Ilhéus.`
+                        `Olá! Gostaria de saber mais sobre ${item.title} na OralDents Ipixuna.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D2448] transition-colors hover:text-[#1B56A8]"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#18181B] transition-colors hover:text-[#C81E1E]"
                     >
                       Agendar
                       <ArrowUpRight className="h-3.5 w-3.5" />

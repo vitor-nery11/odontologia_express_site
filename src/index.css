@@ -3,20 +3,19 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-canvas: #f8fafc;
-  --color-mist: #eef3f8;
-  --color-navy: #0d2448;
-  --color-royal: #1b56a8;
-  --color-sky-accent: #3b82f6;
-  --color-gold-accent: #d4a338;
-  --color-muted: #4a5568;
+  --color-canvas: #fcf9f7;
+  --color-blush: #f6efef;
+  --color-ink: #18181b;
+  --color-crimson: #c81e1e;
+  --color-coral: #e04826;
+  --color-muted: #52525b;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0d2448;
+    background-color: #fcf9f7;
+    color: #18181b;
     scroll-behavior: smooth;
   }
 
@@ -28,12 +27,12 @@
   }
 }
 
-/* Subtle architectural grid accent matching glass & concrete clinic aesthetic */
+/* Subtle architectural stripe accent */
 .bg-clinic-lines {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(27, 86, 168, 0.06) 0px,
-    rgba(27, 86, 168, 0.06) 1px,
+    rgba(200, 30, 30, 0.055) 0px,
+    rgba(200, 30, 30, 0.055) 1px,
     transparent 1px,
     transparent 18px
   );

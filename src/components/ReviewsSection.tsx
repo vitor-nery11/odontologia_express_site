@@ -7,31 +7,31 @@ import { CLINIC_INFO, GOOGLE_REVIEWS } from '../data/clinicData';
 
 export const ReviewsSection: React.FC = () => {
   return (
-    <section id="avaliacoes" className="border-y border-[#DCE4EE] bg-[#EEF3F8]/80 py-20 sm:py-24">
+    <section id="avaliacoes" className="border-y border-[#EBDCDC] bg-[#F6EFEF]/80 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#1B56A8] uppercase">
-              Avaliações no Google
+            <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#C81E1E] uppercase">
+              Avaliações Reais
             </span>
             <BlurText
-              text="O reconhecimento de centenas de pacientes em Ilhéus"
+              text="Confiança 10/10 reconhecida pelos pacientes de Ipixuna"
               animateBy="words"
               direction="bottom"
               delay={70}
-              className="mt-2 font-display text-3xl leading-tight font-semibold text-[#0D2448] sm:text-4xl"
+              className="mt-2 font-display text-3xl leading-tight font-semibold text-[#18181B] sm:text-4xl"
             />
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-[#CBD7E6] bg-white px-5 py-3 shadow-2xs">
+          <div className="flex items-center gap-4 rounded-2xl border border-[#E4D5D5] bg-white px-5 py-3 shadow-2xs">
             <div className="text-right">
-              <p className="font-display text-2xl leading-none font-bold text-[#0D2448]">4,7</p>
-              <p className="mt-0.5 text-[11px] font-medium text-[#4A5568]">
+              <p className="font-display text-2xl leading-none font-bold text-[#18181B]">5,0</p>
+              <p className="mt-0.5 text-[11px] font-medium text-[#52525B]">
                 {CLINIC_INFO.googleReviewsCount} avaliações no Google
               </p>
             </div>
-            <div className="h-8 w-px bg-[#DCE4EE]" />
-            <div className="flex items-center gap-0.5 text-[#EAB308]" aria-label="Nota 4,7 no Google">
+            <div className="h-8 w-px bg-[#EBDCDC]" />
+            <div className="flex items-center gap-0.5 text-[#EAB308]" aria-label="Nota 5 estrelas no Google">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-current" />
               ))}
@@ -50,10 +50,10 @@ export const ReviewsSection: React.FC = () => {
             >
               <SpotlightCard
                 theme="light"
-                spotlightColor="#2563EB"
-                intensity={0.2}
+                spotlightColor="#DC2626"
+                intensity={0.18}
                 borderGlow={0.55}
-                className="flex h-full flex-col justify-between rounded-3xl border border-[#DCE4EE] bg-white p-7"
+                className="flex h-full flex-col justify-between rounded-3xl border border-[#EBDCDC] bg-white p-7"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -62,63 +62,33 @@ export const ReviewsSection: React.FC = () => {
                         <Star key={i} className="h-4 w-4 fill-current" />
                       ))}
                     </div>
-                    <Quote className="h-5 w-5 text-[#1B56A8]/45" />
+                    <Quote className="h-5 w-5 text-[#C81E1E]/45" />
                   </div>
 
-                  <p className="mt-5 font-display text-xl leading-relaxed font-medium text-[#0D2448]">
+                  <p className="mt-5 font-display text-xl leading-relaxed font-medium text-[#18181B]">
                     “{review.quote}”
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#EDF2F7] pt-4 text-xs text-[#4A5568]">
-                  <span className="font-semibold text-[#0D2448]">Paciente Odontoface</span>
+                <div className="mt-6 flex items-center justify-between border-t border-[#F4EBEB] pt-4 text-xs text-[#52525B]">
+                  <span className="font-semibold text-[#18181B]">Paciente OralDents</span>
                   <span>{review.source}</span>
                 </div>
               </SpotlightCard>
             </AnimatedContent>
           ))}
+        </div>
 
-          {/* 3rd Highlight Card: 224 public Google reviews summary */}
-          <AnimatedContent distance={26} duration={0.65} delay={0.16} className="h-full">
-            <SpotlightCard
-              theme="dark"
-              spotlightColor="#60A5FA"
-              intensity={0.28}
-              borderGlow={0.65}
-              style={
-                {
-                  '--spotlight-card-surface': '#0D2448',
-                  '--spotlight-card-border': 'rgba(147, 197, 253, 0.25)',
-                } as React.CSSProperties
-              }
-              className="flex h-full flex-col justify-between rounded-3xl p-7 text-white"
-            >
-              <div>
-                <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#93C5FD] uppercase">
-                  Transparência Google
-                </span>
-                <p className="mt-5 font-display text-3xl leading-tight font-semibold text-white">
-                  4,7 estrelas com 224 avaliações públicas
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-                  Confira todos os comentários, fotos da clínica e rotas diretamente no perfil
-                  oficial da Odontoface Ilhéus no Google Maps.
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/15 pt-4">
-                <a
-                  href={CLINIC_INFO.mapsQueryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#93C5FD] transition-colors hover:text-white"
-                >
-                  Ler avaliações completas no Google
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </SpotlightCard>
-          </AnimatedContent>
+        <div className="mt-8 flex justify-center">
+          <a
+            href={CLINIC_INFO.mapsQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#C81E1E] transition-colors hover:text-[#18181B]"
+          >
+            Ver todas as {CLINIC_INFO.googleReviewsCount} avaliações no Google
+            <ExternalLink className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>
