@@ -4,47 +4,47 @@ import AnimatedContent from './reactbits/AnimatedContent';
 
 const METRICS = [
   {
-    value: 5.0,
+    value: 17,
+    decimals: 0,
+    suffix: ' anos',
+    label: 'Transformando sorrisos',
+    detail: 'História consolidada cuidando de vidas na Bahia',
+  },
+  {
+    value: 4.7,
     decimals: 1,
     suffix: ' ★',
-    label: 'Nota máxima no Google',
-    detail: 'Excelência reconhecida pelos pacientes',
+    label: 'Avaliação no Google',
+    detail: 'Reconhecimento pela atenção e acolhimento',
   },
   {
-    value: 32,
+    value: 224,
     decimals: 0,
     suffix: '+',
-    label: 'Avaliações 5 estrelas',
-    detail: 'Credibilidade e acolhimento em Itabuna',
-  },
-  {
-    value: 24,
-    decimals: 0,
-    suffix: 'h',
-    label: 'Fluxo Digital Express',
-    detail: 'Lentes e próteses em tempo recorde*',
+    label: 'Avaliações registradas',
+    detail: 'Pacientes atendidos em Ilhéus e região',
   },
   {
     value: 100,
     decimals: 0,
     suffix: '%',
-    label: 'Planejamento Digital 3D',
-    detail: 'Escaneamento preciso sem moldes desconfortáveis',
+    label: 'Estrutura integrada',
+    detail: 'Da recepção aos exames e reabilitação completa',
   },
 ];
 
 export const MetricsBand: React.FC = () => {
   return (
-    <section className="border-y border-[#E6DFCF] bg-[#F3EFE7]/85 py-10 sm:py-12">
+    <section className="border-y border-[#DCE4EE] bg-[#EEF3F8]/85 py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <AnimatedContent distance={20} duration={0.65} stagger={0.08}>
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
             {METRICS.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col border-l-2 border-[#D4B46A]/65 pl-4 sm:pl-5"
+                className="flex flex-col border-l-2 border-[#1B56A8]/65 pl-4 sm:pl-5"
               >
-                <div className="font-display text-3xl font-semibold tracking-tight text-[#1B1916] sm:text-4xl">
+                <div className="font-display text-3xl font-semibold tracking-tight text-[#0D2448] sm:text-4xl">
                   <CountUp
                     to={item.value}
                     decimals={item.decimals}
@@ -52,15 +52,12 @@ export const MetricsBand: React.FC = () => {
                     duration={1.8}
                   />
                 </div>
-                <p className="mt-1 text-sm font-semibold text-[#1B1916]">{item.label}</p>
-                <p className="mt-0.5 text-xs leading-snug text-[#5C564D]">{item.detail}</p>
+                <p className="mt-1 text-sm font-semibold text-[#0D2448]">{item.label}</p>
+                <p className="mt-0.5 text-xs leading-snug text-[#4A5568]">{item.detail}</p>
               </div>
             ))}
           </div>
         </AnimatedContent>
-        <p className="mt-5 text-[11px] text-[#787166]">
-          *Prazos express variam conforme indicação clínica e planejamento individual realizado após avaliação.
-        </p>
       </div>
     </section>
   );

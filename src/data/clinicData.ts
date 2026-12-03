@@ -22,132 +22,128 @@ export interface WorkflowStep {
 }
 
 export const CLINIC_INFO = {
-  name: 'Odonto Express Itabuna',
-  brandTitle: 'Odonto Express Digital',
-  tagline: 'Clínica Odontológica especializada no fluxo digital',
-  address: 'R. Alm. Barroso, 96 – Centro, Itabuna – BA, 45600-290',
-  shortAddress: 'R. Alm. Barroso, 96 · Centro, Itabuna – BA',
-  phoneDisplay: '(73) 98183-3403',
-  phoneE164: '5573981833403',
-  instagramHandle: '@odontoexpressitabuna',
-  instagramUrl: 'https://www.instagram.com/odontoexpressitabuna/',
+  name: 'Odontoface Ilhéus',
+  fullTitle: 'Odontoface Ilhéus - Clínica Odontológica e Estética',
+  tagline: 'Há 17 anos Transformando Sorrisos e Vidas na Bahia!',
+  address: 'Av. Canavieiras, 221 – Boa Vista, Ilhéus – BA, 45652-412',
+  shortAddress: 'Av. Canavieiras, 221 · Boa Vista, Ilhéus – BA',
+  phoneDisplay: '(73) 98867-4473',
+  phoneE164: '5573988674473',
+  instagramHandle: '@odontofaceitabuna',
+  instagramUrl: 'https://www.instagram.com/odontofaceitabuna/',
+  linktreeUrl: 'https://linktr.ee/Clinicasodontoface',
   mapsQueryUrl:
-    'https://www.google.com/maps/search/?api=1&query=Odonto+Express+Itabuna+R.+Alm.+Barroso,+96+-+Centro,+Itabuna+-+BA,+45600-290',
+    'https://www.google.com/maps/search/?api=1&query=Odontoface+Ilheus+Av.+Canavieiras,+221+-+Boa+Vista,+Ilheus+-+BA,+45652-412',
   mapsEmbedUrl:
-    'https://www.google.com/maps?q=R.+Alm.+Barroso,+96+-+Centro,+Itabuna+-+BA,+45600-290&output=embed',
-  googleRating: 5.0,
-  googleReviewsCount: 32,
+    'https://www.google.com/maps?q=Av.+Canavieiras,+221+-+Boa+Vista,+Ilheus+-+BA,+45652-412&output=embed',
+  googleRating: 4.7,
+  googleReviewsCount: 224,
+  yearsExperience: 17,
   hours: [
-    { days: 'Segunda a Quinta', time: '08h às 12h · 14h às 18h' },
-    { days: 'Sexta-feira', time: '08h às 18h' },
+    { days: 'Atendimento em dois turnos', time: 'Manhã até 12h · Reabre às 14h' },
+    { days: 'Agendamento prévio', time: 'Consulte horários disponíveis via WhatsApp' },
   ],
-  hoursNote: 'Atendimento recomendado mediante agendamento prévio.',
+  hoursNote: 'Recepção e exames integrados em um só lugar na Boa Vista.',
 };
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMsg =
-    'Olá! Gostaria de agendar uma avaliação na Odonto Express Itabuna.';
+    'Olá, vim pelo site da Odontoface Ilhéus! Gostaria de tirar uma dúvida ou agendar uma avaliação.';
   const text = encodeURIComponent(message || defaultMsg);
-  return `https://wa.me/${CLINIC_INFO.phoneE164}?text=${text}`;
+  return `https://api.whatsapp.com/send?phone=${CLINIC_INFO.phoneE164}&text=${text}`;
 }
 
 export const TREATMENTS: TreatmentItem[] = [
   {
-    id: 'lentes-ceramicas',
-    title: 'Lentes Dentais & Laminados Cerâmicos',
-    tag: 'Estética Digital',
+    id: 'implantes-dentarios',
+    title: 'Implantes Dentários',
+    tag: 'Implantes em um só lugar',
     description:
-      'Planejamento digital personalizado para alcançar harmonia, naturalidade e luminosidade sem excessos, valorizando a expressão do seu rosto.',
-    highlight: 'Planejamento digital do sorriso',
-    iconName: 'Sparkles',
-  },
-  {
-    id: 'proteses-chairside',
-    title: 'Próteses em Tempo Recorde',
-    tag: 'Sistema Chairside',
-    description:
-      'Próteses fixas ou móveis e restaurações em cerâmica produzidas com tecnologia CAD/CAM — entregas ágeis, muitas vezes em sessão única ou em menos de 24 horas.',
-    highlight: 'Agilidade sem abrir mão da precisão',
-    iconName: 'Clock',
-  },
-  {
-    id: 'implantes-guiados',
-    title: 'Implantes & Cirurgia Guiada',
-    tag: 'Reabilitação Oral',
-    description:
-      'Tratamentos com implantes e protocolos planejados em 3D. Possibilidade de técnica guiada minimamente invasiva, com mais conforto e recuperação tranquila.',
-    highlight: 'Precisão e pós-operatório confortável',
+      'Reposição segura de um ou mais dentes perdidos com planejamento completo, devolvendo firmeza na mastigação, conforto e segurança ao sorrir.',
+    highlight: 'Avaliação e planejamento integrados',
     iconName: 'ShieldCheck',
   },
   {
-    id: 'escaneamento-3d',
-    title: 'Escaneamento Intraoral 3D',
-    tag: 'Fluxo 100% Digital',
+    id: 'protese-protocolo',
+    title: 'Prótese Protocolo, Dentaduras e Pontes',
+    tag: 'Reabilitação Oral',
     description:
-      'Substituímos moldagens desconfortáveis por captura óptica digital de alta definição, permitindo visualizar e planejar cada detalhe com exatidão.',
-    highlight: 'Sem massinhas ou desconforto',
+      'Soluções completas em próteses fixas sobre implantes (protocolo), pontes e próteses removíveis projetadas para estabilidade, estética e bem-estar diário.',
+    highlight: 'Estabilidade e conforto ao falar e mastigar',
+    iconName: 'Clock',
+  },
+  {
+    id: 'clareamento-dental',
+    title: 'Clareamento Dental',
+    tag: 'Estética do Sorriso',
+    description:
+      'Protocolos clínicos supervisionados para devolver a luminosidade natural dos dentes com segurança, proteção do esmalte e resultados harmônicos.',
+    highlight: 'Resultados que elevam sua autoestima',
+    iconName: 'Sparkles',
+  },
+  {
+    id: 'estetica-dental',
+    title: 'Odontologia Estética & Facetas',
+    tag: 'Harmonia Facial',
+    description:
+      'Tratamentos estéticos personalizados para corrigir forma, cor e proporção dos dentes, respeitando a naturalidade e a expressão de cada paciente.',
+    highlight: 'Planejamento estético individualizado',
+    iconName: 'Smile',
+  },
+  {
+    id: 'exames-diagnostico',
+    title: 'Avaliação & Exames em um só Lugar',
+    tag: 'Diagnóstico Completo',
+    description:
+      'Estrutura integrada da recepção aos exames para agilizar seu diagnóstico e oferecer acompanhamento clínico completo sem deslocamentos desnecessários.',
+    highlight: 'Mais praticidade desde a primeira visita',
     iconName: 'ScanLine',
   },
   {
-    id: 'sedacao-consciente',
-    title: 'Atendimento com Sedação Consciente',
-    tag: 'Conforto & Acolhimento',
+    id: 'atendimento-acolhedor',
+    title: 'Clínica Geral & Prevenção',
+    tag: 'Cuidado Contínuo',
     description:
-      'Opção de sedação consciente para quem sente ansiedade ou receio de procedimentos odontológicos, garantindo uma experiência serena do início ao fim.',
-    highlight: 'Cuidado tranquilo e humanizado',
+      'Consultas preventivas, profilaxia e cuidados essenciais conduzidos por uma equipe exemplar, garantindo saúde bucal duradoura para toda a família.',
+    highlight: 'Atendimento humano e atencioso',
     iconName: 'HeartHandshake',
-  },
-  {
-    id: 'reabilitacao-oral',
-    title: 'Reabilitação Oral Completa',
-    tag: 'Saúde & Função',
-    description:
-      'Integração entre estética, mastigação equilibrada e saúde periodontal para devolver segurança ao sorrir e conforto no dia a dia.',
-    highlight: 'Avaliação completa e individualizada',
-    iconName: 'Smile',
   },
 ];
 
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: '01',
-    title: 'Escaneamento 3D e Escuta Acolhedora',
-    subtitle: 'Diagnóstico preciso sem desconforto',
+    title: 'Recepção Acolhedora & Escuta Atenta',
+    subtitle: 'Você se sente em casa desde a chegada',
     description:
-      'Na primeira consulta, ouvimos seus objetivos com calma e realizamos o escaneamento intraoral digital em poucos minutos — sem moldes tradicionais.',
+      'Nossa equipe recebe você com atenção e cuidado na Av. Canavieiras, ouvindo suas queixas, objetivos estéticos e expectativas com tranquilidade.',
   },
   {
     step: '02',
-    title: 'Planejamento Digital & Fresagem Chairside',
-    subtitle: 'Tecnologia de ponta na própria clínica',
+    title: 'Exames e Planejamento em um só Lugar',
+    subtitle: 'Diagnóstico ágil e transparente',
     description:
-      'Seu sorriso é projetado digitalmente com precisão milimétrica. Lentes e peças cerâmicas podem ser confeccionadas no fluxo Chairside em tempo recorde.',
+      'Realizamos avaliação clínica completa e exames integrados para definir o melhor plano — seja implante, prótese protocolo, ponte ou clareamento.',
   },
   {
     step: '03',
-    title: 'Entrega Express com Naturalidade',
-    subtitle: 'Resultado previsível e duradouro',
+    title: 'Transformação do Sorriso e Autoestima',
+    subtitle: '17 anos de experiência na Bahia',
     description:
-      'Com adaptação precisa, conforto mastigatório e estética fiel ao seu rosto, você sai da clínica com confiança renovada e acompanhamento próximo.',
+      'Executamos seu tratamento com precisão técnica, acompanhamento próximo e foco em resultados que devolvem confiança para sorrir sem receio.',
   },
 ];
 
 export const GOOGLE_REVIEWS: ReviewItem[] = [
   {
     id: 'rev-1',
-    quote: 'Gostei do primeiro contato e da estrutura física da clínica.',
+    quote: 'Lugar muito acolhedor, com uma equipe de profissionais exemplar.',
     source: 'Avaliação verificada no Google',
     rating: 5,
   },
   {
     id: 'rev-2',
-    quote: 'Jenival e Dra Emilli são os melhores profissionais de Itabuna e região.',
-    source: 'Avaliação verificada no Google',
-    rating: 5,
-  },
-  {
-    id: 'rev-3',
-    quote: 'A melhor em atendimento credibilidade, equipe top deixando seu sorriso em dias 🚀',
+    quote: 'Desde a recepção ate exames, médicos.',
     source: 'Avaliação verificada no Google',
     rating: 5,
   },
@@ -155,19 +151,19 @@ export const GOOGLE_REVIEWS: ReviewItem[] = [
 
 export const CLINIC_DIFFERENTIALS = [
   {
-    title: 'Sedação Consciente',
-    description: 'Mais tranquilidade e bem-estar para pacientes com sensibilidade ou receio.',
+    title: '17 Anos na Bahia',
+    description: 'Tradição e experiência consolidada transformando sorrisos e vidas na região.',
   },
   {
-    title: 'Acessibilidade Real',
-    description: 'Estrutura preparada com banheiro acessível para cadeirantes no Centro de Itabuna.',
+    title: 'Tudo em um só Lugar',
+    description: 'Da recepção acolhedora aos exames e reabilitação com implantes e próteses.',
   },
   {
-    title: 'Pagamentos Facilitados',
-    description: 'Aceitamos cartões de crédito, débito e pagamento por aproximação (NFC).',
+    title: 'Equipe Exemplar',
+    description: 'Profissionais dedicados à odontologia estética, implantodontia e clínica geral.',
   },
   {
-    title: 'Fluxo Digital Chairside',
-    description: 'Agilidade clínica com tecnologia que reduz etapas e acelera entregas.',
+    title: 'Localização Central em Ilhéus',
+    description: 'Fácil acesso na Av. Canavieiras, 221 – Boa Vista, Ilhéus – BA.',
   },
 ];

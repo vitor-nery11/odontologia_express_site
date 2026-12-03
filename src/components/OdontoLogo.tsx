@@ -11,12 +11,12 @@ export const OdontoLogo: React.FC<OdontoLogoProps> = ({
   compact = false,
   darkText = true,
 }) => {
-  const titleColor = darkText ? '#1B1916' : '#FAF8F4';
-  const subColor = darkText ? '#5C564D' : '#D4B46A';
+  const titleColor = darkText ? '#0D2448' : '#F8FAFC';
+  const subColor = darkText ? '#1B56A8' : '#93C5FD';
 
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
-      {/* Circular emblem inspired by Odonto Express Digital brand mark */}
+      {/* Clean clinical tooth + smile arc emblem inspired by Odontoface visual identity */}
       <svg
         width={compact ? 38 : 44}
         height={compact ? 38 : 44}
@@ -26,47 +26,37 @@ export const OdontoLogo: React.FC<OdontoLogoProps> = ({
         aria-hidden="true"
         className="shrink-0"
       >
-        <circle cx="32" cy="32" r="30" fill="#FFFFFF" stroke="#B89342" strokeWidth="1.75" />
-        <circle cx="32" cy="32" r="26.5" stroke="#D4B46A" strokeOpacity="0.45" strokeWidth="0.75" />
-        {/* Faceted geometric tooth/diamond emblem */}
+        <circle cx="32" cy="32" r="30" fill="#0D2448" stroke="#1B56A8" strokeWidth="1.75" />
+        <circle cx="32" cy="32" r="26.5" stroke="#D4A338" strokeOpacity="0.65" strokeWidth="0.9" />
+        {/* Stylized tooth silhouette with subtle gold smile curve */}
         <path
-          d="M21 21.5L32 15.5L43 21.5L45.5 31.5L38.5 46.5L34.2 38.5L32 36L29.8 38.5L25.5 46.5L18.5 31.5L21 21.5Z"
-          stroke="#B89342"
-          strokeWidth="1.9"
+          d="M22.5 21C19.5 21 17.5 23.6 17.8 27C18.2 31.8 21.3 36.2 22.8 43.2C23.3 45.6 25.9 46.2 27.1 44.1L30.2 38.6C31 37.2 33 37.2 33.8 38.6L36.9 44.1C38.1 46.2 40.7 45.6 41.2 43.2C42.7 36.2 45.8 31.8 46.2 27C46.5 23.6 44.5 21 41.5 21C38.8 21 36.4 22.3 34.4 23.2C32.9 23.9 31.1 23.9 29.6 23.2C27.6 22.3 25.2 21 22.5 21Z"
+          fill="#FFFFFF"
+          fillOpacity="0.96"
+          stroke="#93C5FD"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
-          d="M21 21.5L32 27.5L43 21.5"
-          stroke="#B89342"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M25.5 24L32 20.5L38.5 24L32 31.5L25.5 24Z"
-          stroke="#B89342"
-          strokeWidth="1.35"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M32 27.5V36"
-          stroke="#B89342"
-          strokeWidth="1.4"
+          d="M25.5 28.5C29.5 31.5 34.5 31.5 38.5 28.5"
+          stroke="#D4A338"
+          strokeWidth="2.1"
           strokeLinecap="round"
         />
       </svg>
 
       <div className="flex flex-col leading-none">
         <span
-          className="font-sans text-[15px] font-bold tracking-[0.16em] uppercase"
+          className="font-sans text-[15px] font-bold tracking-[0.12em] uppercase"
           style={{ color: titleColor }}
         >
-          ODONTO
+          ODONTOFACE
         </span>
         <span
-          className="mt-0.5 font-sans text-[9px] font-semibold tracking-[0.26em] uppercase"
+          className="mt-0.5 font-sans text-[9.5px] font-semibold tracking-[0.22em] uppercase"
           style={{ color: subColor }}
         >
-          EXPRESS DIGITAL
+          ILHÉUS · ESTÉTICA & IMPLANTES
         </span>
       </div>
     </div>
@@ -89,4 +79,3 @@ export const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'h
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
-

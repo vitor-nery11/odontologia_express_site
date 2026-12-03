@@ -6,8 +6,8 @@ import {
   Navigation,
   MessageCircle,
   Check,
-  CreditCard,
-  Accessibility,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import BlurText from './reactbits/BlurText';
 import AnimatedContent from './reactbits/AnimatedContent';
@@ -16,14 +16,14 @@ import Magnet from './reactbits/Magnet';
 import { CLINIC_INFO, buildWhatsAppUrl } from '../data/clinicData';
 
 const INTEREST_OPTIONS = [
-  'Avaliação Digital Completa',
-  'Lentes Dentais / Estética',
-  'Próteses em Tempo Recorde',
-  'Implantes / Cirurgia Guiada',
-  'Atendimento com Sedação Consciente',
+  'Implantes Dentários',
+  'Prótese Protocolo / Dentaduras e Pontes',
+  'Clareamento Dental',
+  'Estética & Facetas',
+  'Avaliação e Exames Clínicos',
 ];
 
-const PERIOD_OPTIONS = ['Manhã (08h–12h)', 'Tarde (14h–18h)', 'Qualquer horário'];
+const PERIOD_OPTIONS = ['Manhã (até 12h)', 'Tarde (a partir das 14h)', 'Qualquer horário'];
 
 export const AppointmentLocationSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -34,7 +34,7 @@ export const AppointmentLocationSection: React.FC = () => {
     e.preventDefault();
     const cleanName = name.trim();
     const greeting = cleanName ? `Olá! Meu nome é ${cleanName}. ` : 'Olá! ';
-    const msg = `${greeting}Gostaria de agendar uma consulta na Odonto Express Itabuna para: ${interest}. Preferência de horário: ${period}.`;
+    const msg = `${greeting}Vim pelo site da Odontoface Ilhéus e gostaria de agendar / tirar dúvidas sobre: ${interest}. Preferência de turno: ${period}.`;
     window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
   };
 
@@ -42,19 +42,19 @@ export const AppointmentLocationSection: React.FC = () => {
     <section id="agendamento" className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#96742B] uppercase">
+          <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#1B56A8] uppercase">
             Agendamento & Localização
           </span>
           <BlurText
-            text="Estamos no coração de Itabuna esperando por você"
+            text="Visite a Odontoface na Boa Vista, em Ilhéus"
             animateBy="words"
             direction="bottom"
             delay={65}
-            className="mt-2 justify-center font-display text-3xl leading-tight font-semibold text-[#1B1916] sm:text-4xl lg:text-[2.75rem]"
+            className="mt-2 justify-center font-display text-3xl leading-tight font-semibold text-[#0D2448] sm:text-4xl lg:text-[2.75rem]"
           />
-          <p className="mt-3 text-sm leading-relaxed text-[#5C564D] sm:text-base">
-            Escolha o procedimento desejado e envie sua solicitação diretamente para o nosso
-            WhatsApp oficial.
+          <p className="mt-3 text-sm leading-relaxed text-[#4A5568] sm:text-base">
+            Selecione o serviço desejado e envie sua mensagem diretamente para o WhatsApp oficial
+            da clínica.
           </p>
         </div>
 
@@ -63,21 +63,21 @@ export const AppointmentLocationSection: React.FC = () => {
           <AnimatedContent distance={24} duration={0.7} className="lg:col-span-5">
             <form
               onSubmit={handleScheduleSubmit}
-              className="flex h-full flex-col justify-between rounded-[2rem] border border-[#E6DFCF] bg-white p-7 shadow-[0_20px_50px_-24px_rgba(27,25,22,0.12)] sm:p-8"
+              className="flex h-full flex-col justify-between rounded-[2rem] border border-[#DCE4EE] bg-white p-7 shadow-[0_20px_50px_-24px_rgba(13,36,72,0.12)] sm:p-8"
             >
               <div>
-                <h3 className="font-display text-2xl font-semibold text-[#1B1916]">
+                <h3 className="font-display text-2xl font-semibold text-[#0D2448]">
                   Agende sua Avaliação
                 </h3>
-                <p className="mt-1.5 text-sm text-[#5C564D]">
-                  Atendimento ágil via WhatsApp · {CLINIC_INFO.phoneDisplay}
+                <p className="mt-1.5 text-sm text-[#4A5568]">
+                  Atendimento direto via WhatsApp · {CLINIC_INFO.phoneDisplay}
                 </p>
 
                 <div className="mt-6 space-y-5">
                   <div>
                     <label
                       htmlFor="patient-name"
-                      className="block text-xs font-semibold tracking-wide text-[#4A453D] uppercase"
+                      className="block text-xs font-semibold tracking-wide text-[#334155] uppercase"
                     >
                       Seu nome (opcional)
                     </label>
@@ -86,13 +86,13 @@ export const AppointmentLocationSection: React.FC = () => {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Ex.: Maria Clara"
-                      className="mt-2 w-full rounded-xl border border-[#E2D9C5] bg-[#FAF8F4] px-4 py-3 text-sm text-[#1B1916] placeholder-[#9B9387] transition-colors focus:border-[#B89342] focus:bg-white focus:outline-none"
+                      placeholder="Ex.: Ana Paula"
+                      className="mt-2 w-full rounded-xl border border-[#CBD7E6] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0D2448] placeholder-[#94A3B8] transition-colors focus:border-[#1B56A8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <span className="block text-xs font-semibold tracking-wide text-[#4A453D] uppercase">
+                    <span className="block text-xs font-semibold tracking-wide text-[#334155] uppercase">
                       Qual tratamento você procura?
                     </span>
                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -105,11 +105,11 @@ export const AppointmentLocationSection: React.FC = () => {
                             onClick={() => setInterest(option)}
                             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-all ${
                               selected
-                                ? 'border-[#1B1916] bg-[#1B1916] text-[#FAF8F4]'
-                                : 'border-[#E2D9C5] bg-[#FAF8F4] text-[#4A453D] hover:border-[#B89342]'
+                                ? 'border-[#0D2448] bg-[#0D2448] text-white'
+                                : 'border-[#CBD7E6] bg-[#F8FAFC] text-[#334155] hover:border-[#1B56A8]'
                             }`}
                           >
-                            {selected && <Check className="h-3 w-3 text-[#D4B46A]" />}
+                            {selected && <Check className="h-3 w-3 text-[#93C5FD]" />}
                             {option}
                           </button>
                         );
@@ -118,7 +118,7 @@ export const AppointmentLocationSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <span className="block text-xs font-semibold tracking-wide text-[#4A453D] uppercase">
+                    <span className="block text-xs font-semibold tracking-wide text-[#334155] uppercase">
                       Preferência de turno
                     </span>
                     <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -131,8 +131,8 @@ export const AppointmentLocationSection: React.FC = () => {
                             onClick={() => setPeriod(opt)}
                             className={`rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition-all ${
                               selected
-                                ? 'border-[#B89342] bg-[#FAF5E8] text-[#7E6123]'
-                                : 'border-[#E5DEC9] bg-white text-[#5C564D] hover:border-[#D4B46A]'
+                                ? 'border-[#1B56A8] bg-[#EFF5FC] text-[#0D2448]'
+                                : 'border-[#DCE4EE] bg-white text-[#4A5568] hover:border-[#93C5FD]'
                             }`}
                           >
                             {opt}
@@ -145,31 +145,37 @@ export const AppointmentLocationSection: React.FC = () => {
               </div>
 
               <div className="mt-8">
-                <Magnet padding={40} magnetStrength={4} maxOffset={6} wrapperClassName="w-full" innerClassName="w-full">
+                <Magnet
+                  padding={40}
+                  magnetStrength={4}
+                  maxOffset={6}
+                  wrapperClassName="w-full"
+                  innerClassName="w-full"
+                >
                   <StarBorder
                     type="submit"
-                    backgroundColor="#1B1916"
-                    textColor="#FAF8F4"
-                    borderColor="rgba(212, 180, 106, 0.4)"
-                    color="#E5C675"
-                    trailColor="#B89342"
+                    backgroundColor="#0D2448"
+                    textColor="#FFFFFF"
+                    borderColor="rgba(147, 197, 253, 0.4)"
+                    color="#93C5FD"
+                    trailColor="#3B82F6"
                     radius={999}
                     duration={4}
                     className="w-full justify-center py-3.5 text-sm font-semibold"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#D4B46A]" />
+                    <MessageCircle className="h-4 w-4 text-[#93C5FD]" />
                     Solicitar Horário pelo WhatsApp
                   </StarBorder>
                 </Magnet>
 
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#6B6459]">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#4A5568]">
                   <span className="inline-flex items-center gap-1">
-                    <CreditCard className="h-3.5 w-3.5 text-[#96742B]" />
-                    Crédito, Débito e NFC
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#1B56A8]" />
+                    Implantes e Próteses
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Accessibility className="h-3.5 w-3.5 text-[#96742B]" />
-                    Banheiro acessível
+                    <Sparkles className="h-3.5 w-3.5 text-[#1B56A8]" />
+                    Estética e Clareamento
                   </span>
                 </div>
               </div>
@@ -178,34 +184,34 @@ export const AppointmentLocationSection: React.FC = () => {
 
           {/* Right: Clinic Details + Map */}
           <AnimatedContent distance={24} duration={0.7} delay={0.1} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-[2rem] border border-[#E6DFCF] bg-white shadow-[0_20px_50px_-24px_rgba(27,25,22,0.12)]">
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-[2rem] border border-[#DCE4EE] bg-white shadow-[0_20px_50px_-24px_rgba(13,36,72,0.12)]">
               <div className="grid gap-6 p-7 sm:grid-cols-2 sm:p-8">
                 <div>
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF6EC] text-[#96742B]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF5FC] text-[#1B56A8]">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold tracking-wider text-[#96742B] uppercase">
+                      <p className="text-xs font-bold tracking-wider text-[#1B56A8] uppercase">
                         Endereço
                       </p>
-                      <p className="mt-1 text-sm leading-relaxed font-medium text-[#1B1916]">
+                      <p className="mt-1 text-sm leading-relaxed font-medium text-[#0D2448]">
                         {CLINIC_INFO.address}
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-5 flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF6EC] text-[#96742B]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF5FC] text-[#1B56A8]">
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold tracking-wider text-[#96742B] uppercase">
+                      <p className="text-xs font-bold tracking-wider text-[#1B56A8] uppercase">
                         Telefone / WhatsApp
                       </p>
                       <a
                         href={`tel:+${CLINIC_INFO.phoneE164}`}
-                        className="mt-1 inline-block text-sm font-semibold text-[#1B1916] hover:text-[#96742B]"
+                        className="mt-1 inline-block text-sm font-semibold text-[#0D2448] hover:text-[#1B56A8]"
                       >
                         {CLINIC_INFO.phoneDisplay}
                       </a>
@@ -215,22 +221,22 @@ export const AppointmentLocationSection: React.FC = () => {
 
                 <div>
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF6EC] text-[#96742B]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF5FC] text-[#1B56A8]">
                       <Clock className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold tracking-wider text-[#96742B] uppercase">
+                      <p className="text-xs font-bold tracking-wider text-[#1B56A8] uppercase">
                         Horário de Funcionamento
                       </p>
-                      <div className="mt-1.5 space-y-1.5 text-sm text-[#1B1916]">
+                      <div className="mt-1.5 space-y-1.5 text-sm text-[#0D2448]">
                         {CLINIC_INFO.hours.map((h) => (
                           <p key={h.days}>
                             <span className="font-semibold">{h.days}:</span>{' '}
-                            <span className="text-[#5C564D]">{h.time}</span>
+                            <span className="text-[#4A5568]">{h.time}</span>
                           </p>
                         ))}
                       </div>
-                      <p className="mt-2 text-xs text-[#787166]">{CLINIC_INFO.hoursNote}</p>
+                      <p className="mt-2 text-xs text-[#64748B]">{CLINIC_INFO.hoursNote}</p>
                     </div>
                   </div>
 
@@ -239,9 +245,9 @@ export const AppointmentLocationSection: React.FC = () => {
                       href={CLINIC_INFO.mapsQueryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#DFD5BE] bg-[#FAF8F4] px-4 py-2 text-xs font-semibold text-[#1B1916] transition-colors hover:border-[#B89342] hover:bg-white"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#CBD7E6] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0D2448] transition-colors hover:border-[#1B56A8] hover:bg-white"
                     >
-                      <Navigation className="h-3.5 w-3.5 text-[#96742B]" />
+                      <Navigation className="h-3.5 w-3.5 text-[#1B56A8]" />
                       Traçar rota no Google Maps
                     </a>
                   </div>
@@ -249,13 +255,13 @@ export const AppointmentLocationSection: React.FC = () => {
               </div>
 
               {/* Embedded Map */}
-              <div className="relative h-64 w-full border-t border-[#E6DFCF] bg-[#EFE9DC] sm:h-72">
+              <div className="relative h-64 w-full border-t border-[#DCE4EE] bg-[#EEF3F8] sm:h-72">
                 <iframe
-                  title="Mapa de localização da Odonto Express Itabuna"
+                  title="Mapa de localização da Odontoface Ilhéus"
                   src={CLINIC_INFO.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full border-0 grayscale-[15%] contrast-[1.02]"
+                  className="h-full w-full border-0 contrast-[1.02]"
                 />
               </div>
             </div>
